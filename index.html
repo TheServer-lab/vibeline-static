@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeLine - Code with the Vibe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-card: #16161f;
+            --accent-cyan: #00ffff;
+            --accent-purple: #b47eff;
+            --accent-pink: #ff4d9e;
+            --text-primary: #e8e8f0;
+            --text-dim: #8a8a9a;
+            --glow: 0 0 20px rgba(0, 255, 255, 0.4);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Animated background grid */
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            z-index: 0;
+        }
+        
+        @keyframes gridMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(50px); }
+        }
+        
+        /* Gradient orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+            z-index: 1;
+            animation: float 15s ease-in-out infinite;
+        }
+        
+        .orb-1 {
+            top: 10%;
+            left: 20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--accent-cyan), transparent);
+        }
+        
+        .orb-2 {
+            top: 60%;
+            right: 15%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--accent-purple), transparent);
+            animation-delay: -7s;
+        }
+        
+        .orb-3 {
+            bottom: 10%;
+            left: 50%;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, var(--accent-pink), transparent);
+            animation-delay: -14s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(50px, -50px) scale(1.1); }
+            66% { transform: translate(-30px, 30px) scale(0.9); }
+        }
+        
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Header */
+        header {
+            padding: 2rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideDown 0.8s ease-out;
+        }
+        
+        .logo {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: var(--glow);
+            letter-spacing: -2px;
+        }
+        
+        .version {
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+            opacity: 0.8;
+            font-weight: normal;
+            margin-left: 0.5rem;
+        }
+        
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-cyan);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: var(--text-primary);
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 6rem 0 4rem;
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero h1 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -3px;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 5s ease infinite;
+            background-size: 200% 200%;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .tagline {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--text-dim);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1rem 2.5rem;
+            font-family: 'Space Mono', monospace;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            color: var(--bg-dark);
+            box-shadow: var(--glow);
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--accent-cyan);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--accent-cyan);
+            color: var(--bg-dark);
+            transform: translateY(-2px);
+        }
+        
+        /* Features Grid */
+        .features {
+            padding: 5rem 0;
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+        }
+        
+        .section-title {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            text-align: center;
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-dim);
+            margin-bottom: 4rem;
+            font-size: 1.1rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 10px 40px rgba(0, 255, 255, 0.2);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .feature-card h3 {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-cyan);
+            font-weight: 700;
+        }
+        
+        .feature-card p {
+            color: var(--text-dim);
+            line-height: 1.8;
+        }
+        
+        /* Tools Section */
+        .tools {
+            padding: 5rem 0;
+            animation: fadeInUp 1s ease-out 0.5s backwards;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .tool-card {
+            background: linear-gradient(135deg, var(--bg-card), rgba(22, 22, 31, 0.5));
+            border: 1px solid rgba(180, 126, 255, 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .tool-card::after {
+            content: '→';
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-size: 1.5rem;
+            color: var(--accent-purple);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .tool-card:hover {
+            transform: translateX(10px);
+            border-color: var(--accent-purple);
+        }
+        
+        .tool-card:hover::after {
+            opacity: 1;
+            right: 1.5rem;
+        }
+        
+        .tool-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+        
+        .tool-card h3 {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+        
+        .tool-card p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        
+        /* Stats Section */
+        .stats {
+            padding: 5rem 0;
+            text-align: center;
+            animation: fadeInUp 1s ease-out 0.7s backwards;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .stat {
+            position: relative;
+        }
+        
+        .stat-number {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 4rem;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--text-dim);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 4rem 0 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(0, 255, 255, 0.1);
+            margin-top: 5rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-cyan);
+        }
+        
+        .copyright {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            margin-top: 2rem;
+        }
+        
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Terminal-style code block */
+        .code-block {
+            background: #0d0d14;
+            border: 1px solid var(--accent-cyan);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 3rem auto;
+            max-width: 600px;
+            font-family: 'JetBrains Mono', monospace;
+            position: relative;
+        }
+        
+        .code-block::before {
+            content: '$ ';
+            color: var(--accent-cyan);
+        }
+        
+        .code-block code {
+            color: var(--text-primary);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .features-grid,
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: fixed;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            opacity: 0.6;
+            z-index: 100;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background effects -->
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                VIBELINE<span class="version">v0.4</span>
+            </div>
+            <nav>
+                <a href="https://github.com/TheServer-lab/VibeLine">GitHub</a>
+                <a href="https://github.com/TheServer-lab/VibeLine/releases">Download</a>
+                <a href="#features">Features</a>
+                <a href="#tools">Tools</a>
+            </nav>
+        </header>
+        
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>
+                Code with the<br>
+                <span class="gradient-text">VIBE</span>
+            </h1>
+            <p class="tagline">
+                An AI-powered IDE built for vibe coders. Syntax highlighting, terminal integration, 
+                browser tabs, and productivity tools all in one aesthetic workspace.
+            </p>
+            <div class="cta-buttons">
+                <a href="https://github.com/TheServer-lab/VibeLine" class="btn btn-primary">Get Started</a>
+                <a href="https://github.com/TheServer-lab/VibeLine/releases" class="btn btn-secondary">Download</a>
+            </div>
+            
+            <div class="code-block">
+                <code>pip install PyQt5 PyQtWebEngine</code>
+            </div>
+        </section>
+        
+        <!-- Stats -->
+        <section class="stats">
+            <div class="stats-grid">
+                <div class="stat">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Features</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Languages</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Open Source</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Features Section -->
+        <section class="features" id="features">
+            <h2 class="section-title">Powerful Features</h2>
+            <p class="section-subtitle">Everything you need to code with style</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🎨</span>
+                    <h3>Syntax Highlighting</h3>
+                    <p>Beautiful syntax highlighting for Python, JavaScript, HTML, CSS, and more. Your code never looked this good.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">💻</span>
+                    <h3>Integrated Terminal</h3>
+                    <p>Full-featured terminal built right into the IDE. Execute commands without leaving your flow.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">🌐</span>
+                    <h3>Browser Tabs</h3>
+                    <p>Built-in web browser for documentation, testing, and browsing without context switching.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">⏱️</span>
+                    <h3>Pomodoro Timer</h3>
+                    <p>Stay focused with integrated Pomodoro timer. Work smart, code better, maintain your vibe.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">📁</span>
+                    <h3>File Explorer</h3>
+                    <p>Navigate your projects with ease. Intuitive file management built for developers.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">✂️</span>
+                    <h3>Code Snippets</h3>
+                    <p>Save and reuse your favorite code snippets. Build faster with your personal library.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">🎤</span>
+                    <h3>Voice Recognition</h3>
+                    <p>Code with your voice. Experimental voice-to-text for hands-free coding sessions.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">📦</span>
+                    <h3>Package Manager</h3>
+                    <p>Install Python and npm packages directly from the IDE. Dependency management made simple.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">🐛</span>
+                    <h3>Debug Console</h3>
+                    <p>Run and debug your code with real-time output. Catch bugs before they catch you.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Tools Section -->
+        <section class="tools" id="tools">
+            <h2 class="section-title">TheServer-lab Tools</h2>
+            <p class="section-subtitle">Explore our ecosystem of developer tools</p>
+            
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <span class="tool-badge">Featured</span>
+                    <h3>DoScript</h3>
+                    <p>Powerful scripting automation tool for developers. Streamline your workflow with custom scripts and automation.</p>
+                </div>
+                
+                <div class="tool-card">
+                    <span class="tool-badge">IDE</span>
+                    <h3>VibeLine</h3>
+                    <p>The IDE you're learning about right now. Multi-language support, integrated tools, and aesthetic vibes.</p>
+                </div>
+                
+                <div class="tool-card">
+                    <span class="tool-badge">Coming Soon</span>
+                    <h3>More Tools</h3>
+                    <p>We're constantly building new tools for developers. Star our repos to stay updated on new releases.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer>
+            <div class="footer-links">
+                <a href="https://github.com/TheServer-lab">GitHub Organization</a>
+                <a href="https://github.com/TheServer-lab/VibeLine">VibeLine Repo</a>
+                <a href="https://github.com/TheServer-lab/VibeLine/issues">Report Issues</a>
+                <a href="https://github.com/TheServer-lab/VibeLine/blob/main/LICENSE">License</a>
+            </div>
+            <p class="copyright">
+                © 2024 TheServer-lab • Made for vibe coders, by vibe coders • Open Source
+            </p>
+        </footer>
+    </div>
+    
+    <div class="scroll-indicator">
+        <svg width="30" height="40" viewBox="0 0 30 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="28" height="38" rx="14" stroke="rgba(0,255,255,0.5)" stroke-width="2"/>
+            <circle cx="15" cy="12" r="4" fill="rgba(0,255,255,0.8)">
+                <animate attributeName="cy" from="12" to="28" dur="2s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" from="1" to="0" dur="2s" repeatCount="indefinite"/>
+            </circle>
+        </svg>
+    </div>
+    
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Hide scroll indicator after scrolling
+        window.addEventListener('scroll', () => {
+            const scrollIndicator = document.querySelector('.scroll-indicator');
+            if (window.scrollY > 100) {
+                scrollIndicator.style.opacity = '0';
+            } else {
+                scrollIndicator.style.opacity = '0.6';
+            }
+        });
+        
+        // Add parallax effect to orbs
+        window.addEventListener('mousemove', (e) => {
+            const orbs = document.querySelectorAll('.orb');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            orbs.forEach((orb, index) => {
+                const speed = (index + 1) * 20;
+                const xOffset = (x - 0.5) * speed;
+                const yOffset = (y - 0.5) * speed;
+                orb.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
